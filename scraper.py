@@ -362,6 +362,9 @@ tbody tr.row-out td:first-child::before{{background:var(--red)}}
 .td-conf{{font-size:12px;white-space:nowrap}}
 .td-remark{{white-space:nowrap}}
 .td-result{{white-space:nowrap}}
+.td-pay{{font-size:12px;white-space:nowrap;color:var(--tx2)}}
+.td-list{{font-size:12px;white-space:nowrap;font-weight:600}}
+.lock-icon{{font-size:14px;opacity:.4}}
 /* 비고 뱃지 */
 .s38-badge{{display:inline-flex;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap}}
 .s38-chal-badge{{background:#3D1212;color:#FCA5A5}}
@@ -466,13 +469,13 @@ tbody tr.row-out td:first-child::before{{background:var(--red)}}
     <thead>
       <tr>
         <th class="th-c">No</th>
-        <th>수요예측기간</th>
+        <th>수요예측일정</th>
         <th>종목명</th>
         <th>희망공모가 (원)</th>
         <th>공모금액 (억원)</th>
-        <th>기관경쟁률</th>
-        <th>의무보유확약</th>
-        <th>주간사</th>
+        <th>납입일</th>
+        <th>상장예정일</th>
+        <th>상장주선인</th>
         <th>비고</th>
         <th>결과</th>
       </tr>
@@ -597,7 +600,7 @@ def _s38_parse_sched(soup):
 
 
 def _s38_parse_result(soup):
-    """수요예측결과 테이블 파싱 → list of dict"""
+    """수요예측결과 테이블 파싱 → list of dict (링크번호 포함)"""
     rows_out = []
     tbl = _s38_find_data_table(soup, ["기업명", "예측일", "공모희망가"])
     if tbl is None:
@@ -616,7 +619,16 @@ def _s38_parse_result(soup):
         uw     = tds[7].get_text(strip=True) if len(tds) > 7 else ""
         if not name or "기업명" in name or not band or "공모희망가" in band:
             continue
+        # 링크 번호 추출
+        a = tds[0].find("a") or tr.find("a")
+        no = ""
+        if a and a.get("href"):
+            import re as _re
+            m = _re.search(r"no=(\d+)", a["href"])
+            if m:
+                no = m.group(1)
         rows_out.append({
+            "no":       no,
             "종목명":   name,
             "예측일":   dt,
             "희망공모가": band,
@@ -627,6 +639,28 @@ def _s38_parse_result(soup):
             "주간사":   uw,
         })
     return rows_out
+
+
+def _s38_detail(no):
+    """종목 상세 페이지에서 납입일, 상장일 파싱"""
+    if not no:
+        return "", ""
+    try:
+        url = f"https://www.38.co.kr/html/fund/index.htm?o=v&no={no}"
+        soup = _s38_get(url)
+        납입일 = ""
+        상장일 = ""
+        for tr in soup.find_all("tr"):
+            tds = tr.find_all("td")
+            for i, td in enumerate(tds):
+                t = td.get_text(strip=True)
+                if t == "납입일" and i + 1 < len(tds):
+                    납입일 = tds[i + 1].get_text(strip=True)
+                elif t in ("상장일", "신규상장일") and i + 1 < len(tds):
+                    상장일 = tds[i + 1].get_text(strip=True)
+        return 납입일, 상장일
+    except Exception:
+        return "", ""
 
 
 def _classify(band, fix):
@@ -684,15 +718,47 @@ def fetch_s38(max_pages=5):
         all_results.extend(rows)
         time.sleep(0.3)
 
-    # ③ 결과 + 일정 병합 & 분류
+    # ③ 기존 JSON에서 납입일/상장일 캐시 로드
+    detail_cache = {}
+    if S38_FILE.exists():
+        try:
+            old = json.loads(S38_FILE.read_text(encoding="utf-8"))
+            for item in old:
+                no = item.get("no", "")
+                if no and (item.get("납입일") or item.get("상장일")):
+                    detail_cache[no] = {
+                        "납입일": item.get("납입일", ""),
+                        "상장일": item.get("상장일", ""),
+                    }
+        except Exception:
+            pass
+
+    # ④ 상세 페이지에서 납입일/상장일 병렬 수집 (캐시 미스만)
+    nos_needed = [r["no"] for r in all_results if r.get("no") and r["no"] not in detail_cache]
+    if nos_needed:
+        print(f"  상세페이지 {len(nos_needed)}건 수집...")
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+        def _fetch_detail(no):
+            time.sleep(0.1)
+            납입일, 상장일 = _s38_detail(no)
+            return no, 납입일, 상장일
+        with ThreadPoolExecutor(max_workers=5) as ex:
+            futures = {ex.submit(_fetch_detail, no): no for no in nos_needed}
+            for fut in as_completed(futures):
+                no, 납입일, 상장일 = fut.result()
+                detail_cache[no] = {"납입일": 납입일, "상장일": 상장일}
+
+    # ⑤ 결과 + 일정 병합 & 분류
     rows_out = []
     for r in all_results:
         name = r["종목명"]
+        no   = r.get("no", "")
         sched = sched_map.get(name, {})
         grade = _classify(r["희망공모가"], r["확정공모가"])
-        # 예측일 "2026.12.03" → YYYYMMDD
-        dt_raw = r["예측일"].replace(".", "")  # "20261203"
+        dt_raw = r["예측일"].replace(".", "")
+        detail = detail_cache.get(no, {})
         rows_out.append({
+            "no":           no,
             "종목명":       name,
             "수요예측시작":  sched.get("수요예측시작", dt_raw),
             "수요예측종료":  sched.get("수요예측종료", dt_raw),
@@ -702,14 +768,17 @@ def fetch_s38(max_pages=5):
             "기관경쟁률":    r["기관경쟁률"].replace(":1", "").strip(),
             "의무보유확약":  r["의무보유확약"],
             "주간사":        r["주간사"],
+            "납입일":        detail.get("납입일", ""),
+            "상장일":        detail.get("상장일", ""),
             "결과":          grade,
         })
 
-    # ④ 예정 종목 (결과 없는 일정 항목) 추가
+    # ⑥ 예정 종목 (결과 없는 일정 항목) 추가
     result_names = {r["종목명"] for r in rows_out}
     for name, sched in sched_map.items():
         if name not in result_names:
             rows_out.append({
+                "no":           "",
                 "종목명":       name,
                 "수요예측시작":  sched.get("수요예측시작", ""),
                 "수요예측종료":  sched.get("수요예측종료", ""),
@@ -719,6 +788,8 @@ def fetch_s38(max_pages=5):
                 "기관경쟁률":    "",
                 "의무보유확약":  "",
                 "주간사":        "",
+                "납입일":        "",
+                "상장일":        "",
                 "결과":          "예정",
             })
 
@@ -757,6 +828,24 @@ def build_s38_html(rows):
     def fmt_d(d):
         return f"{d[4:6]}.{d[6:8]}" if len(d) == 8 else d
 
+    def fmt_date(d):
+        """2026.12.17 → 12.17 (금) 형식으로"""
+        d = d.strip()
+        if not d:
+            return ""
+        # 날짜 파싱
+        try:
+            from datetime import date as _date
+            import re as _re
+            m = _re.match(r"(\d{4})\.(\d{2})\.(\d{2})", d)
+            if m:
+                dt = _date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+                day_ko = ["월", "화", "수", "목", "금", "토", "일"][dt.weekday()]
+                return f"{m.group(2)}.{m.group(3)} ({day_ko})"
+        except Exception:
+            pass
+        return d
+
     tbody = ""
     for i, r in enumerate(rows, 1):
         s, e  = r.get("수요예측시작", ""), r.get("수요예측종료", "")
@@ -776,34 +865,45 @@ def build_s38_html(rows):
         period = f"{sd}~{ed}" if sd and ed and sd != ed else sd or "—"
 
         fix  = r.get("확정공모가", "")
-        comp = r.get("기관경쟁률", "")
-        conf = r.get("의무보유확약", "")
         uw   = r.get("주간사", "")
         band = r.get("희망공모가", "")
         amt  = r.get("공모금액억", "")
+        납입일 = fmt_date(r.get("납입일", ""))
+        상장일 = fmt_date(r.get("상장일", ""))
 
-        # 결과 셀: 미래는 경쟁률, 완료는 확정가 or 상단/하단/철회 뱃지
-        if grade == "예정" and res_lbl in ("예정", "진행중"):
-            result_cell = f'<span class="s38-sts {res_css}">{res_lbl}</span>'
-        elif grade in ("상단", "밴드내", "Semi-Challenging") and fix and fix not in ("-", ""):
-            result_cell = (
-                f'<span class="s38-sts {res_css}">{res_lbl}</span>'
-                f'<div style="font-size:11px;color:var(--tx2);margin-top:2px">{fix}원</div>'
-            )
+        # 결과 셀
+        is_future = (grade == "예정" and res_lbl in ("예정", "진행중"))
+        if is_future:
+            result_cell = f'<span class="lock-icon">🔒</span>'
+        elif grade == "상단":
+            result_cell = f'<span class="s38-sts s38-top">상단</span>'
+        elif grade == "밴드내":
+            result_cell = f'<span class="s38-sts s38-mid">밴드내</span>'
+        elif grade == "Semi-Challenging":
+            result_cell = f'<span class="s38-sts s38-semi">하단</span>'
         elif grade == "Challenging" and fix and fix not in ("-", ""):
-            result_cell = f'<span style="font-size:12px;font-weight:600;color:var(--red)">{fix}원</span>'
+            result_cell = f'<b style="color:var(--red)">{fix}원</b>'
         elif grade == "철회":
             result_cell = f'<span class="s38-sts s38-out">철회</span>'
+        elif grade == "결과미정":
+            result_cell = f'<span class="s38-sts s38-mid">미정</span>'
         else:
             result_cell = f'<span class="s38-sts {res_css}">{res_lbl}</span>'
 
         # 비고 셀
         rmk_cls, rmk_txt = REMARK.get(grade, ("", ""))
-        remark_cell = f'<span class="s38-badge {rmk_cls}">{rmk_txt}</span>' if rmk_txt else ""
+        if is_future:
+            remark_cell = ""
+        else:
+            remark_cell = f'<span class="s38-badge {rmk_cls}">{rmk_txt}</span>' if rmk_txt else ""
 
-        # 기관경쟁률 / 의무보유확약
-        comp_txt = f"{comp}:1" if comp and comp not in ("-", "") else ("—" if grade not in ("예정",) else "")
-        conf_txt = conf if conf and conf not in ("-", "") else ("—" if grade not in ("예정",) else "")
+        # 납입일/상장일 셀 (미래 종목은 🔒)
+        if is_future:
+            pay_cell  = '<span class="lock-icon">🔒</span>' if not 납입일 else 납입일
+            list_cell = '<span class="lock-icon">🔒</span>' if not 상장일 else f'<b>{상장일}</b>'
+        else:
+            pay_cell  = 납입일 or "—"
+            list_cell = f'<b>{상장일}</b>' if 상장일 else "—"
 
         tbody += f"""    <tr data-s38cat="{row_css}" data-grade="{grade}">
       <td class="td-no">{i}</td>
@@ -811,8 +911,8 @@ def build_s38_html(rows):
       <td class="td-name">{r['종목명']}</td>
       <td class="td-price">{band or '—'}</td>
       <td class="td-amt">{amt+'억' if amt else '—'}</td>
-      <td class="td-comp">{comp_txt}</td>
-      <td class="td-conf">{conf_txt}</td>
+      <td class="td-pay">{pay_cell}</td>
+      <td class="td-list">{list_cell}</td>
       <td class="td-uw">{uw or '—'}</td>
       <td class="td-remark">{remark_cell}</td>
       <td class="td-result">{result_cell}</td>

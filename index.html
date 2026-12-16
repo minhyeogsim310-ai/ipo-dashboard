@@ -100,6 +100,9 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
 .td-conf{font-size:12px;white-space:nowrap}
 .td-remark{white-space:nowrap}
 .td-result{white-space:nowrap}
+.td-pay{font-size:12px;white-space:nowrap;color:var(--tx2)}
+.td-list{font-size:12px;white-space:nowrap;font-weight:600}
+.lock-icon{font-size:14px;opacity:.4}
 /* 비고 뱃지 */
 .s38-badge{display:inline-flex;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 .s38-chal-badge{background:#3D1212;color:#FCA5A5}
@@ -1302,13 +1305,13 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
     <thead>
       <tr>
         <th class="th-c">No</th>
-        <th>수요예측기간</th>
+        <th>수요예측일정</th>
         <th>종목명</th>
         <th>희망공모가 (원)</th>
         <th>공모금액 (억원)</th>
-        <th>기관경쟁률</th>
-        <th>의무보유확약</th>
-        <th>주간사</th>
+        <th>납입일</th>
+        <th>상장예정일</th>
+        <th>상장주선인</th>
         <th>비고</th>
         <th>결과</th>
       </tr>
@@ -1320,11 +1323,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">피지티</td>
       <td class="td-price">—</td>
       <td class="td-amt">—</td>
-      <td class="td-comp"></td>
-      <td class="td-conf"></td>
+      <td class="td-pay"><span class="lock-icon">🔒</span></td>
+      <td class="td-list"><span class="lock-icon">🔒</span></td>
       <td class="td-uw">—</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-plan">예정</span></td>
+      <td class="td-result"><span class="lock-icon">🔒</span></td>
     </tr>
     <tr data-s38cat="s38-plan" data-grade="예정">
       <td class="td-no">2</td>
@@ -1332,11 +1335,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">범한메카텍(구.두산메카텍)</td>
       <td class="td-price">—</td>
       <td class="td-amt">—</td>
-      <td class="td-comp"></td>
-      <td class="td-conf"></td>
+      <td class="td-pay"><span class="lock-icon">🔒</span></td>
+      <td class="td-list"><span class="lock-icon">🔒</span></td>
       <td class="td-uw">—</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-plan">예정</span></td>
+      <td class="td-result"><span class="lock-icon">🔒</span></td>
     </tr>
     <tr data-s38cat="s38-plan" data-grade="예정">
       <td class="td-no">3</td>
@@ -1344,11 +1347,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">씨아이에스케미칼</td>
       <td class="td-price">—</td>
       <td class="td-amt">—</td>
-      <td class="td-comp"></td>
-      <td class="td-conf"></td>
+      <td class="td-pay"><span class="lock-icon">🔒</span></td>
+      <td class="td-list"><span class="lock-icon">🔒</span></td>
       <td class="td-uw">—</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-plan">예정</span></td>
+      <td class="td-result"><span class="lock-icon">🔒</span></td>
     </tr>
     <tr data-s38cat="s38-plan" data-grade="예정">
       <td class="td-no">4</td>
@@ -1356,11 +1359,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">이나인페이</td>
       <td class="td-price">—</td>
       <td class="td-amt">—</td>
-      <td class="td-comp"></td>
-      <td class="td-conf"></td>
+      <td class="td-pay"><span class="lock-icon">🔒</span></td>
+      <td class="td-list"><span class="lock-icon">🔒</span></td>
       <td class="td-uw">—</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-plan">예정</span></td>
+      <td class="td-result"><span class="lock-icon">🔒</span></td>
     </tr>
     <tr data-s38cat="s38-plan" data-grade="예정">
       <td class="td-no">5</td>
@@ -1368,11 +1371,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">태석광학</td>
       <td class="td-price">—</td>
       <td class="td-amt">—</td>
-      <td class="td-comp"></td>
-      <td class="td-conf"></td>
+      <td class="td-pay"><span class="lock-icon">🔒</span></td>
+      <td class="td-list"><span class="lock-icon">🔒</span></td>
       <td class="td-uw">—</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-plan">예정</span></td>
+      <td class="td-result"><span class="lock-icon">🔒</span></td>
     </tr>
     <tr data-s38cat="s38-plan" data-grade="예정">
       <td class="td-no">6</td>
@@ -1380,11 +1383,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">BNK스팩4호</td>
       <td class="td-price">—</td>
       <td class="td-amt">—</td>
-      <td class="td-comp"></td>
-      <td class="td-conf"></td>
+      <td class="td-pay"><span class="lock-icon">🔒</span></td>
+      <td class="td-list"><span class="lock-icon">🔒</span></td>
       <td class="td-uw">—</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-plan">예정</span></td>
+      <td class="td-result"><span class="lock-icon">🔒</span></td>
     </tr>
     <tr data-s38cat="s38-plan" data-grade="예정">
       <td class="td-no">7</td>
@@ -1392,11 +1395,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">제이앤티지</td>
       <td class="td-price">—</td>
       <td class="td-amt">—</td>
-      <td class="td-comp"></td>
-      <td class="td-conf"></td>
+      <td class="td-pay"><span class="lock-icon">🔒</span></td>
+      <td class="td-list"><span class="lock-icon">🔒</span></td>
       <td class="td-uw">—</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-plan">예정</span></td>
+      <td class="td-result"><span class="lock-icon">🔒</span></td>
     </tr>
     <tr data-s38cat="s38-chal" data-grade="Challenging">
       <td class="td-no">8</td>
@@ -1404,11 +1407,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">제논</td>
       <td class="td-price">9,700~12,200</td>
       <td class="td-amt">140억</td>
-      <td class="td-comp">65.52:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">12.17 (목)</td>
+      <td class="td-list"><b>12.24 (목)</b></td>
       <td class="td-uw">삼성증권</td>
       <td class="td-remark"><span class="s38-badge s38-chal-badge">Challenging Deal</span></td>
-      <td class="td-result"><span style="font-size:12px;font-weight:600;color:var(--red)">8,000원</span></td>
+      <td class="td-result"><b style="color:var(--red)">8,000원</b></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">9</td>
@@ -1416,11 +1419,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">엠디에스코리아</td>
       <td class="td-price">9,500~11,500</td>
       <td class="td-amt">258억</td>
-      <td class="td-comp">879.92:1</td>
-      <td class="td-conf">1.07%</td>
+      <td class="td-pay">12.17 (목)</td>
+      <td class="td-list"><b>12.23 (수)</b></td>
       <td class="td-uw">미래에셋증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">11,500원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-chal" data-grade="Challenging">
       <td class="td-no">10</td>
@@ -1428,11 +1431,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">데스틴파워</td>
       <td class="td-price">8,000~11,000</td>
       <td class="td-amt">120억</td>
-      <td class="td-comp">217.02:1</td>
-      <td class="td-conf">1.85%</td>
+      <td class="td-pay">12.16 (수)</td>
+      <td class="td-list"><b>12.22 (화)</b></td>
       <td class="td-uw">한국투자증권</td>
       <td class="td-remark"><span class="s38-badge s38-chal-badge">Challenging Deal</span></td>
-      <td class="td-result"><span style="font-size:12px;font-weight:600;color:var(--red)">6,000원</span></td>
+      <td class="td-result"><b style="color:var(--red)">6,000원</b></td>
     </tr>
     <tr data-s38cat="s38-chal" data-grade="Challenging">
       <td class="td-no">11</td>
@@ -1440,11 +1443,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">인터엑스</td>
       <td class="td-price">10,000~13,000</td>
       <td class="td-amt">192억</td>
-      <td class="td-comp">83.81:1</td>
-      <td class="td-conf">0.08%</td>
+      <td class="td-pay">12.14 (월)</td>
+      <td class="td-list"><b>12.21 (월)</b></td>
       <td class="td-uw">한국투자증권,BNK투자증권</td>
       <td class="td-remark"><span class="s38-badge s38-chal-badge">Challenging Deal</span></td>
-      <td class="td-result"><span style="font-size:12px;font-weight:600;color:var(--red)">8,000원</span></td>
+      <td class="td-result"><b style="color:var(--red)">8,000원</b></td>
     </tr>
     <tr data-s38cat="s38-chal" data-grade="Challenging">
       <td class="td-no">12</td>
@@ -1452,11 +1455,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">다비오</td>
       <td class="td-price">12,300~16,600</td>
       <td class="td-amt">85억</td>
-      <td class="td-comp">74.28:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">12.14 (월)</td>
+      <td class="td-list"><b>12.18 (금)</b></td>
       <td class="td-uw">대신증권</td>
       <td class="td-remark"><span class="s38-badge s38-chal-badge">Challenging Deal</span></td>
-      <td class="td-result"><span style="font-size:12px;font-weight:600;color:var(--red)">10,000원</span></td>
+      <td class="td-result"><b style="color:var(--red)">10,000원</b></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">13</td>
@@ -1464,11 +1467,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">우리투자스팩1호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">130억</td>
-      <td class="td-comp">1150.14:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">12.07 (월)</td>
+      <td class="td-list"><b>12.14 (월)</b></td>
       <td class="td-uw">우리투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">14</td>
@@ -1476,11 +1479,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">엔키화이트햇</td>
       <td class="td-price">13,000~16,500</td>
       <td class="td-amt">280억</td>
-      <td class="td-comp">933.57:1</td>
-      <td class="td-conf">1.78%</td>
+      <td class="td-pay">12.04 (금)</td>
+      <td class="td-list"><b>12.11 (금)</b></td>
       <td class="td-uw">신영증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">16,500원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">15</td>
@@ -1488,11 +1491,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">신영스팩12호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">125억</td>
-      <td class="td-comp">1275.80:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">11.27 (금)</td>
+      <td class="td-list"><b>12.03 (목)</b></td>
       <td class="td-uw">신영증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-semi" data-grade="Semi-Challenging">
       <td class="td-no">16</td>
@@ -1500,11 +1503,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">유캐스트</td>
       <td class="td-price">19,000~23,000</td>
       <td class="td-amt">152억</td>
-      <td class="td-comp">173.42:1</td>
-      <td class="td-conf">0.57%</td>
+      <td class="td-pay">11.23 (월)</td>
+      <td class="td-list"><b>11.30 (월)</b></td>
       <td class="td-uw">유진투자증권,신영증권</td>
       <td class="td-remark"><span class="s38-badge s38-semi-badge">Semi-Challenging Deal</span></td>
-      <td class="td-result"><span class="s38-sts s38-semi">하단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">19,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-semi">하단</span></td>
     </tr>
     <tr data-s38cat="s38-chal" data-grade="Challenging">
       <td class="td-no">17</td>
@@ -1512,11 +1515,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">엠비디</td>
       <td class="td-price">9,600~11,700</td>
       <td class="td-amt">140억</td>
-      <td class="td-comp">187.10:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">11.17 (화)</td>
+      <td class="td-list"><b>11.24 (화)</b></td>
       <td class="td-uw">하나증권</td>
       <td class="td-remark"><span class="s38-badge s38-chal-badge">Challenging Deal</span></td>
-      <td class="td-result"><span style="font-size:12px;font-weight:600;color:var(--red)">7,000원</span></td>
+      <td class="td-result"><b style="color:var(--red)">7,000원</b></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">18</td>
@@ -1524,11 +1527,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">하나에어로다이내믹스</td>
       <td class="td-price">4,700~5,700</td>
       <td class="td-amt">250억</td>
-      <td class="td-comp">1051.38:1</td>
-      <td class="td-conf">4.16%</td>
+      <td class="td-pay">11.13 (금)</td>
+      <td class="td-list"><b>11.20 (금)</b></td>
       <td class="td-uw">IBK투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">5,700원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">19</td>
@@ -1536,11 +1539,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">에이엘로봇</td>
       <td class="td-price">15,700~17,600</td>
       <td class="td-amt">422억</td>
-      <td class="td-comp">871.74:1</td>
-      <td class="td-conf">1.13%</td>
+      <td class="td-pay">11.11 (수)</td>
+      <td class="td-list"><b>11.18 (수)</b></td>
       <td class="td-uw">대신증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">17,600원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">20</td>
@@ -1548,11 +1551,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">영광와이케이엠씨</td>
       <td class="td-price">9,400~11,000</td>
       <td class="td-amt">253억</td>
-      <td class="td-comp">1163.35:1</td>
-      <td class="td-conf">7.21%</td>
+      <td class="td-pay">11.09 (월)</td>
+      <td class="td-list"><b>11.16 (월)</b></td>
       <td class="td-uw">대신증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">11,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-semi" data-grade="Semi-Challenging">
       <td class="td-no">21</td>
@@ -1560,11 +1563,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">바로팜</td>
       <td class="td-price">16,400~20,200</td>
       <td class="td-amt">291억</td>
-      <td class="td-comp">152.36:1</td>
-      <td class="td-conf">0.03%</td>
+      <td class="td-pay">11.05 (목)</td>
+      <td class="td-list"><b>11.11 (수)</b></td>
       <td class="td-uw">미래에셋증권</td>
       <td class="td-remark"><span class="s38-badge s38-semi-badge">Semi-Challenging Deal</span></td>
-      <td class="td-result"><span class="s38-sts s38-semi">하단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">16,400원</div></td>
+      <td class="td-result"><span class="s38-sts s38-semi">하단</span></td>
     </tr>
     <tr data-s38cat="s38-chal" data-grade="Challenging">
       <td class="td-no">22</td>
@@ -1572,11 +1575,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">넥스아이</td>
       <td class="td-price">10,500~13,000</td>
       <td class="td-amt">400억</td>
-      <td class="td-comp">66.58:1</td>
-      <td class="td-conf">0.06%</td>
+      <td class="td-pay">11.06 (금)</td>
+      <td class="td-list"><b>11.12 (목)</b></td>
       <td class="td-uw">한국투자증권</td>
       <td class="td-remark"><span class="s38-badge s38-chal-badge">Challenging Deal</span></td>
-      <td class="td-result"><span style="font-size:12px;font-weight:600;color:var(--red)">8,000원</span></td>
+      <td class="td-result"><b style="color:var(--red)">8,000원</b></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">23</td>
@@ -1584,11 +1587,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">동원파츠</td>
       <td class="td-price">23,000~26,500</td>
       <td class="td-amt">537억</td>
-      <td class="td-comp">840.86:1</td>
-      <td class="td-conf">16.61%</td>
+      <td class="td-pay">11.05 (목)</td>
+      <td class="td-list"><b>11.10 (화)</b></td>
       <td class="td-uw">삼성증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">26,500원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">24</td>
@@ -1596,11 +1599,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">옵토닉스</td>
       <td class="td-price">10,000~12,000</td>
       <td class="td-amt">264억</td>
-      <td class="td-comp">1201.81:1</td>
-      <td class="td-conf">5.62%</td>
+      <td class="td-pay">11.10 (화)</td>
+      <td class="td-list"><b>11.17 (화)</b></td>
       <td class="td-uw">한국투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">12,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">25</td>
@@ -1608,11 +1611,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">아이엠스팩1호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">100억</td>
-      <td class="td-comp">1266.52:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">10.29 (목)</td>
+      <td class="td-list"><b>11.04 (수)</b></td>
       <td class="td-uw">아이엠증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">26</td>
@@ -1620,11 +1623,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">한화플러스스팩6호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">120억</td>
-      <td class="td-comp">1256.48:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">10.23 (금)</td>
+      <td class="td-list"><b>10.30 (금)</b></td>
       <td class="td-uw">한화투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">27</td>
@@ -1632,11 +1635,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">이에스티</td>
       <td class="td-price">10,600~12,400</td>
       <td class="td-amt">272억</td>
-      <td class="td-comp">630.10:1</td>
-      <td class="td-conf">0.24%</td>
+      <td class="td-pay">10.27 (화)</td>
+      <td class="td-list"><b>11.04 (수)</b></td>
       <td class="td-uw">대신증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">12,400원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-semi" data-grade="Semi-Challenging">
       <td class="td-no">28</td>
@@ -1644,11 +1647,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">래블업</td>
       <td class="td-price">19,000~22,000</td>
       <td class="td-amt">414억</td>
-      <td class="td-comp">284.53:1</td>
-      <td class="td-conf">2.09%</td>
+      <td class="td-pay">10.27 (화)</td>
+      <td class="td-list"><b>11.03 (화)</b></td>
       <td class="td-uw">NH투자증권</td>
       <td class="td-remark"><span class="s38-badge s38-semi-badge">Semi-Challenging Deal</span></td>
-      <td class="td-result"><span class="s38-sts s38-semi">하단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">19,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-semi">하단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">29</td>
@@ -1656,11 +1659,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">영광(구.영광공작소)</td>
       <td class="td-price">14,000~17,000</td>
       <td class="td-amt">316억</td>
-      <td class="td-comp">1000.07:1</td>
-      <td class="td-conf">0.87%</td>
+      <td class="td-pay">10.27 (화)</td>
+      <td class="td-list"><b>11.02 (월)</b></td>
       <td class="td-uw">한국투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">17,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">30</td>
@@ -1668,11 +1671,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">SK증권스팩14호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">130억</td>
-      <td class="td-comp">1228.38:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">10.20 (화)</td>
+      <td class="td-list"><b>10.27 (화)</b></td>
       <td class="td-uw">SK증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-semi" data-grade="Semi-Challenging">
       <td class="td-no">31</td>
@@ -1680,11 +1683,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">크리에이츠</td>
       <td class="td-price">15,000~18,000</td>
       <td class="td-amt">210억</td>
-      <td class="td-comp">240.46:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">10.23 (금)</td>
+      <td class="td-list"><b>10.30 (금)</b></td>
       <td class="td-uw">삼성증권</td>
       <td class="td-remark"><span class="s38-badge s38-semi-badge">Semi-Challenging Deal</span></td>
-      <td class="td-result"><span class="s38-sts s38-semi">하단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">15,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-semi">하단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">32</td>
@@ -1692,11 +1695,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">인텔리빅스</td>
       <td class="td-price">7,600~9,000</td>
       <td class="td-amt">225억</td>
-      <td class="td-comp">1234.30:1</td>
-      <td class="td-conf">6.14%</td>
+      <td class="td-pay">10.26 (월)</td>
+      <td class="td-list"><b>10.30 (금)</b></td>
       <td class="td-uw">미래에셋증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">9,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">33</td>
@@ -1704,11 +1707,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">티앤이코리아</td>
       <td class="td-price">12,600~15,300</td>
       <td class="td-amt">367억</td>
-      <td class="td-comp">1041.02:1</td>
-      <td class="td-conf">29.52%</td>
+      <td class="td-pay">10.23 (금)</td>
+      <td class="td-list"><b>10.29 (목)</b></td>
       <td class="td-uw">신한투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">15,300원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">34</td>
@@ -1716,11 +1719,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">디티에스(구.동양티에스)</td>
       <td class="td-price">17,000~18,500</td>
       <td class="td-amt">412억</td>
-      <td class="td-comp">983.98:1</td>
-      <td class="td-conf">13.31%</td>
+      <td class="td-pay">10.16 (금)</td>
+      <td class="td-list"><b>10.23 (금)</b></td>
       <td class="td-uw">대신증권,유진증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">18,500원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">35</td>
@@ -1728,11 +1731,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">엠에스바이오</td>
       <td class="td-price">6,800~7,800</td>
       <td class="td-amt">312억</td>
-      <td class="td-comp">1096.56:1</td>
-      <td class="td-conf">30.62%</td>
+      <td class="td-pay">10.15 (목)</td>
+      <td class="td-list"><b>10.22 (목)</b></td>
       <td class="td-uw">KB증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">7,800원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">36</td>
@@ -1740,11 +1743,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">엘리스그룹</td>
       <td class="td-price">70,400~90,500</td>
       <td class="td-amt">2,010억</td>
-      <td class="td-comp">388.84:1</td>
-      <td class="td-conf">13.70%</td>
+      <td class="td-pay">10.13 (화)</td>
+      <td class="td-list"><b>10.20 (화)</b></td>
       <td class="td-uw">미래에셋증권,삼성증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">90,500원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">37</td>
@@ -1752,11 +1755,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">멜콘(구.에스앤에프솔루션)</td>
       <td class="td-price">10,700~12,300</td>
       <td class="td-amt">307억</td>
-      <td class="td-comp">1136.84:1</td>
-      <td class="td-conf">36.07%</td>
+      <td class="td-pay">10.07 (수)</td>
+      <td class="td-list"><b>10.15 (목)</b></td>
       <td class="td-uw">대신증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">12,300원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">38</td>
@@ -1764,11 +1767,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">진코스텍</td>
       <td class="td-price">19,500~23,500</td>
       <td class="td-amt">200억</td>
-      <td class="td-comp">1097.62:1</td>
-      <td class="td-conf">5.29%</td>
+      <td class="td-pay">10.08 (목)</td>
+      <td class="td-list"><b>10.15 (목)</b></td>
       <td class="td-uw">하나증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">23,500원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">39</td>
@@ -1776,11 +1779,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">브릴스</td>
       <td class="td-price">16,500~19,500</td>
       <td class="td-amt">234억</td>
-      <td class="td-comp">1187.74:1</td>
-      <td class="td-conf">21.75%</td>
+      <td class="td-pay">09.22 (화)</td>
+      <td class="td-list"><b>10.01 (목)</b></td>
       <td class="td-uw">IBK투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">19,500원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">40</td>
@@ -1788,11 +1791,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">덕산넵코어스(구.넵코어스)</td>
       <td class="td-price">12,400~14,600</td>
       <td class="td-amt">438억</td>
-      <td class="td-comp">868.64:1</td>
-      <td class="td-conf">4.05%</td>
+      <td class="td-pay">09.21 (월)</td>
+      <td class="td-list"><b>09.30 (수)</b></td>
       <td class="td-uw">대신증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">14,600원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">41</td>
@@ -1800,11 +1803,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">빅웨이브로보틱스</td>
       <td class="td-price">15,000~18,000</td>
       <td class="td-amt">288억</td>
-      <td class="td-comp">1109.37:1</td>
-      <td class="td-conf">18.14%</td>
+      <td class="td-pay">09.18 (금)</td>
+      <td class="td-list"><b>09.29 (화)</b></td>
       <td class="td-uw">유진투자증권,미래에셋증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">18,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-chal" data-grade="Challenging">
       <td class="td-no">42</td>
@@ -1812,11 +1815,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">글로벌테크놀로지</td>
       <td class="td-price">13,000~15,000</td>
       <td class="td-amt">400억</td>
-      <td class="td-comp">123.19:1</td>
-      <td class="td-conf">0.27%</td>
+      <td class="td-pay">09.21 (월)</td>
+      <td class="td-list"><b>09.29 (화)</b></td>
       <td class="td-uw">한국투자증권</td>
       <td class="td-remark"><span class="s38-badge s38-chal-badge">Challenging Deal</span></td>
-      <td class="td-result"><span style="font-size:12px;font-weight:600;color:var(--red)">10,000원</span></td>
+      <td class="td-result"><b style="color:var(--red)">10,000원</b></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">43</td>
@@ -1824,11 +1827,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">한국스팩17호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">140억</td>
-      <td class="td-comp">1270.51:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">09.15 (화)</td>
+      <td class="td-list"><b>09.22 (화)</b></td>
       <td class="td-uw">한국투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">44</td>
@@ -1836,11 +1839,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">와이즈플래닛컴퍼니</td>
       <td class="td-price">10,000~12,000</td>
       <td class="td-amt">192억</td>
-      <td class="td-comp">1248.47:1</td>
-      <td class="td-conf">3.65%</td>
+      <td class="td-pay">09.17 (목)</td>
+      <td class="td-list"><b>09.23 (수)</b></td>
       <td class="td-uw">대신증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">12,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">45</td>
@@ -1848,11 +1851,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">KB스팩34호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">140억</td>
-      <td class="td-comp">1232.51:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">09.15 (화)</td>
+      <td class="td-list"><b>09.22 (화)</b></td>
       <td class="td-uw">KB증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-chal" data-grade="Challenging">
       <td class="td-no">46</td>
@@ -1860,11 +1863,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">네오사피엔스</td>
       <td class="td-price">13,800~15,800</td>
       <td class="td-amt">200억</td>
-      <td class="td-comp">219.56:1</td>
-      <td class="td-conf">8.98%</td>
+      <td class="td-pay">09.15 (화)</td>
+      <td class="td-list"><b>09.21 (월)</b></td>
       <td class="td-uw">대신증권</td>
       <td class="td-remark"><span class="s38-badge s38-chal-badge">Challenging Deal</span></td>
-      <td class="td-result"><span style="font-size:12px;font-weight:600;color:var(--red)">10,000원</span></td>
+      <td class="td-result"><b style="color:var(--red)">10,000원</b></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">47</td>
@@ -1872,11 +1875,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">NH스팩34호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">170억</td>
-      <td class="td-comp">1160.70:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">09.04 (금)</td>
+      <td class="td-list"><b>09.10 (목)</b></td>
       <td class="td-uw">NH투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-chal" data-grade="Challenging">
       <td class="td-no">48</td>
@@ -1884,11 +1887,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">스카이랩스</td>
       <td class="td-price">13,000~16,000</td>
       <td class="td-amt">200억</td>
-      <td class="td-comp">63.41:1</td>
-      <td class="td-conf">0.17%</td>
+      <td class="td-pay">08.31 (월)</td>
+      <td class="td-list"><b>09.04 (금)</b></td>
       <td class="td-uw">한국투자증권</td>
       <td class="td-remark"><span class="s38-badge s38-chal-badge">Challenging Deal</span></td>
-      <td class="td-result"><span style="font-size:12px;font-weight:600;color:var(--red)">10,000원</span></td>
+      <td class="td-result"><b style="color:var(--red)">10,000원</b></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">49</td>
@@ -1896,11 +1899,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">니어스랩</td>
       <td class="td-price">30,000~41,200</td>
       <td class="td-amt">374억</td>
-      <td class="td-comp">743.49:1</td>
-      <td class="td-conf">1.26%</td>
+      <td class="td-pay">08.18 (화)</td>
+      <td class="td-list"><b>08.24 (월)</b></td>
       <td class="td-uw">삼성증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">41,200원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-semi" data-grade="Semi-Challenging">
       <td class="td-no">50</td>
@@ -1908,11 +1911,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">해치텍</td>
       <td class="td-price">23,000~28,000</td>
       <td class="td-amt">230억</td>
-      <td class="td-comp">101.91:1</td>
-      <td class="td-conf">15.08%</td>
+      <td class="td-pay">08.18 (화)</td>
+      <td class="td-list"><b>08.25 (화)</b></td>
       <td class="td-uw">DB증권</td>
       <td class="td-remark"><span class="s38-badge s38-semi-badge">Semi-Challenging Deal</span></td>
-      <td class="td-result"><span class="s38-sts s38-semi">하단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">23,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-semi">하단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">51</td>
@@ -1920,11 +1923,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">기도산업</td>
       <td class="td-price">24,800~28,400</td>
       <td class="td-amt">482억</td>
-      <td class="td-comp">213.31:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">08.14 (금)</td>
+      <td class="td-list"><b>08.21 (금)</b></td>
       <td class="td-uw">미래에셋증권,삼성증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">28,400원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">52</td>
@@ -1932,11 +1935,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">케이앤에스아이앤씨</td>
       <td class="td-price">9,000~11,000</td>
       <td class="td-amt">264억</td>
-      <td class="td-comp">938.24:1</td>
-      <td class="td-conf">0.78%</td>
+      <td class="td-pay">08.07 (금)</td>
+      <td class="td-list"><b>08.13 (목)</b></td>
       <td class="td-uw">IBK투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">11,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">53</td>
@@ -1944,11 +1947,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">딜리셔스</td>
       <td class="td-price">5,000~7,000</td>
       <td class="td-amt">154억</td>
-      <td class="td-comp">184.06:1</td>
-      <td class="td-conf">0.10%</td>
+      <td class="td-pay">08.06 (목)</td>
+      <td class="td-list"><b>08.12 (수)</b></td>
       <td class="td-uw">한국투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">7,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-semi" data-grade="Semi-Challenging">
       <td class="td-no">54</td>
@@ -1956,11 +1959,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">인제니아테라퓨틱스</td>
       <td class="td-price">12,000~14,500</td>
       <td class="td-amt">600억</td>
-      <td class="td-comp">50.4:1</td>
-      <td class="td-conf">2.23%</td>
+      <td class="td-pay">08.04 (화)</td>
+      <td class="td-list"><b>08.18 (화)</b></td>
       <td class="td-uw">삼성증권</td>
       <td class="td-remark"><span class="s38-badge s38-semi-badge">Semi-Challenging Deal</span></td>
-      <td class="td-result"><span class="s38-sts s38-semi">하단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">12,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-semi">하단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">55</td>
@@ -1968,11 +1971,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">에이치엘지노믹스</td>
       <td class="td-price">18,500~21,500</td>
       <td class="td-amt">551억</td>
-      <td class="td-comp">714.52:1</td>
-      <td class="td-conf">1.91%</td>
+      <td class="td-pay">07.16 (목)</td>
+      <td class="td-list"><b>07.24 (금)</b></td>
       <td class="td-uw">KB증권,IBK투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">21,500원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">56</td>
@@ -1980,11 +1983,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">한국스팩16호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">110억</td>
-      <td class="td-comp">1364.09:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">06.25 (목)</td>
+      <td class="td-list"><b>06.30 (화)</b></td>
       <td class="td-uw">한국투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">57</td>
@@ -1992,11 +1995,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">레메디</td>
       <td class="td-price">17,800~20,700</td>
       <td class="td-amt">248억</td>
-      <td class="td-comp">1146.41:1</td>
-      <td class="td-conf">17.93%</td>
+      <td class="td-pay">07.06 (월)</td>
+      <td class="td-list"><b>07.13 (월)</b></td>
       <td class="td-uw">KB증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">20,700원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">58</td>
@@ -2004,11 +2007,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">레몬헬스케어</td>
       <td class="td-price">7,500~10,000</td>
       <td class="td-amt">200억</td>
-      <td class="td-comp">1238.00:1</td>
-      <td class="td-conf">6.92%</td>
+      <td class="td-pay">06.29 (월)</td>
+      <td class="td-list"><b>07.06 (월)</b></td>
       <td class="td-uw">KB증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">10,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">59</td>
@@ -2016,11 +2019,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">매드업</td>
       <td class="td-price">7,000~8,000</td>
       <td class="td-amt">160억</td>
-      <td class="td-comp">1396.29:1</td>
-      <td class="td-conf">27.39%</td>
+      <td class="td-pay">06.26 (금)</td>
+      <td class="td-list"><b>07.01 (수)</b></td>
       <td class="td-uw">미래에셋증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">8,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-semi" data-grade="Semi-Challenging">
       <td class="td-no">60</td>
@@ -2028,11 +2031,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">스트라드비젼</td>
       <td class="td-price">12,000~14,000</td>
       <td class="td-amt">840억</td>
-      <td class="td-comp">381.30:1</td>
-      <td class="td-conf">2.77%</td>
+      <td class="td-pay">06.23 (화)</td>
+      <td class="td-list"><b>06.30 (화)</b></td>
       <td class="td-uw">KB증권</td>
       <td class="td-remark"><span class="s38-badge s38-semi-badge">Semi-Challenging Deal</span></td>
-      <td class="td-result"><span class="s38-sts s38-semi">하단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">12,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-semi">하단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">61</td>
@@ -2040,11 +2043,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">져스텍</td>
       <td class="td-price">10,500~12,500</td>
       <td class="td-amt">200억</td>
-      <td class="td-comp">1294.99:1</td>
-      <td class="td-conf">47.20%</td>
+      <td class="td-pay">06.23 (화)</td>
+      <td class="td-list"><b>06.29 (월)</b></td>
       <td class="td-uw">삼성증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">12,500원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">62</td>
@@ -2052,11 +2055,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">메리츠스팩2호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">140억</td>
-      <td class="td-comp">1087.58:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">06.12 (금)</td>
+      <td class="td-list"><b>06.19 (금)</b></td>
       <td class="td-uw">메리츠증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">63</td>
@@ -2064,11 +2067,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">대신밸런스스팩20호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">130억</td>
-      <td class="td-comp">1327.13:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">05.28 (목)</td>
+      <td class="td-list"><b>06.05 (금)</b></td>
       <td class="td-uw">대신증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">64</td>
@@ -2076,11 +2079,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">피스피스스튜디오</td>
       <td class="td-price">19,000~21,500</td>
       <td class="td-amt">488억</td>
-      <td class="td-comp">847.76:1</td>
-      <td class="td-conf">5.68%</td>
+      <td class="td-pay">05.29 (금)</td>
+      <td class="td-list"><b>06.08 (월)</b></td>
       <td class="td-uw">NH투자증권,미래에셋증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">21,500원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">65</td>
@@ -2088,11 +2091,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">마키나락스</td>
       <td class="td-price">12,500~15,000</td>
       <td class="td-amt">395억</td>
-      <td class="td-comp">1,196.08:1</td>
-      <td class="td-conf">78.17%</td>
+      <td class="td-pay">05.14 (목)</td>
+      <td class="td-list"><b>05.20 (수)</b></td>
       <td class="td-uw">미래에셋증권,현대차증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">15,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">66</td>
@@ -2100,11 +2103,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">폴레드</td>
       <td class="td-price">4,100~5,000</td>
       <td class="td-amt">130억</td>
-      <td class="td-comp">1486.66:1</td>
-      <td class="td-conf">67.24%</td>
+      <td class="td-pay">05.08 (금)</td>
+      <td class="td-list"><b>05.14 (목)</b></td>
       <td class="td-uw">NH투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">5,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">67</td>
@@ -2112,11 +2115,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">코스모로보틱스(구.엑소아틀레트아시아)</td>
       <td class="td-price">5,300~6,000</td>
       <td class="td-amt">250억</td>
-      <td class="td-comp">1140.11:1</td>
-      <td class="td-conf">73.03%</td>
+      <td class="td-pay">04.30 (목)</td>
+      <td class="td-list"><b>05.11 (월)</b></td>
       <td class="td-uw">유진투자증권,NH투자증권,유안타증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">6,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">68</td>
@@ -2124,11 +2127,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">신한스팩18호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">100억</td>
-      <td class="td-comp">1388.60:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">04.23 (목)</td>
+      <td class="td-list"><b>04.30 (목)</b></td>
       <td class="td-uw">신한투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-semi" data-grade="Semi-Challenging">
       <td class="td-no">69</td>
@@ -2136,11 +2139,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">채비(구.대영채비)</td>
       <td class="td-price">12,300~15,300</td>
       <td class="td-amt">1,107억</td>
-      <td class="td-comp">55.23:1</td>
-      <td class="td-conf">6.49%</td>
+      <td class="td-pay">04.23 (목)</td>
+      <td class="td-list"><b>04.29 (수)</b></td>
       <td class="td-uw">KB증권,삼성증권,대신증권,하나증권</td>
       <td class="td-remark"><span class="s38-badge s38-semi-badge">Semi-Challenging Deal</span></td>
-      <td class="td-result"><span class="s38-sts s38-semi">하단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">12,300원</div></td>
+      <td class="td-result"><span class="s38-sts s38-semi">하단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">70</td>
@@ -2148,11 +2151,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">키움히어로스팩2호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">120억</td>
-      <td class="td-comp">1271.12:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">04.17 (금)</td>
+      <td class="td-list"><b>04.23 (목)</b></td>
       <td class="td-uw">키움증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">71</td>
@@ -2160,11 +2163,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">교보스팩20호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">108억</td>
-      <td class="td-comp">1196.99:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">03.26 (목)</td>
+      <td class="td-list"><b>04.02 (목)</b></td>
       <td class="td-uw">교보증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">72</td>
@@ -2172,11 +2175,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">신한스팩17호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">100억</td>
-      <td class="td-comp">1343.80:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">03.24 (화)</td>
+      <td class="td-list"><b>04.01 (수)</b></td>
       <td class="td-uw">신한투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">73</td>
@@ -2184,11 +2187,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">NH스팩33호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">127억</td>
-      <td class="td-comp">1228.71:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">03.20 (금)</td>
+      <td class="td-list"><b>03.27 (금)</b></td>
       <td class="td-uw">NH투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">74</td>
@@ -2196,11 +2199,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">인벤테라</td>
       <td class="td-price">12,100~16,600</td>
       <td class="td-amt">195억</td>
-      <td class="td-comp">1328.82:1</td>
-      <td class="td-conf">43.06%</td>
+      <td class="td-pay">03.26 (목)</td>
+      <td class="td-list"><b>04.02 (목)</b></td>
       <td class="td-uw">NH투자증권,유진투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">16,600원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">75</td>
@@ -2208,11 +2211,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">리센스메디컬</td>
       <td class="td-price">9,000~11,000</td>
       <td class="td-amt">154억</td>
-      <td class="td-comp">1352.63:1</td>
-      <td class="td-conf">63.92%</td>
+      <td class="td-pay">03.24 (화)</td>
+      <td class="td-list"><b>03.31 (화)</b></td>
       <td class="td-uw">한국투자증권,KB증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">11,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">76</td>
@@ -2220,11 +2223,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">한패스</td>
       <td class="td-price">17,000~19,000</td>
       <td class="td-amt">209억</td>
-      <td class="td-comp">1172.59:1</td>
-      <td class="td-conf">27.43%</td>
+      <td class="td-pay">03.19 (목)</td>
+      <td class="td-list"><b>03.25 (수)</b></td>
       <td class="td-uw">한국투자증권,대신증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">19,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">77</td>
@@ -2232,11 +2235,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">메쥬</td>
       <td class="td-price">16,700~21,600</td>
       <td class="td-amt">290억</td>
-      <td class="td-comp">1108.93:1</td>
-      <td class="td-conf">75.40%</td>
+      <td class="td-pay">03.19 (목)</td>
+      <td class="td-list"><b>03.26 (목)</b></td>
       <td class="td-uw">신한투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">21,600원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">78</td>
@@ -2244,11 +2247,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">아이엠바이오로직스</td>
       <td class="td-price">19,000~26,000</td>
       <td class="td-amt">380억</td>
-      <td class="td-comp">839.23:1</td>
-      <td class="td-conf">76.01%</td>
+      <td class="td-pay">03.16 (월)</td>
+      <td class="td-list"><b>03.20 (금)</b></td>
       <td class="td-uw">한국투자증권,신한투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">26,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">79</td>
@@ -2256,11 +2259,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">카나프테라퓨틱스</td>
       <td class="td-price">16,000~20,000</td>
       <td class="td-amt">400억</td>
-      <td class="td-comp">962.10:1</td>
-      <td class="td-conf">76.10%</td>
+      <td class="td-pay">03.10 (화)</td>
+      <td class="td-list"><b>03.16 (월)</b></td>
       <td class="td-uw">한국투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">20,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">80</td>
@@ -2268,11 +2271,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">에스팀</td>
       <td class="td-price">7,000~8,500</td>
       <td class="td-amt">153억</td>
-      <td class="td-comp">1334.91:1</td>
-      <td class="td-conf">42.45%</td>
+      <td class="td-pay">02.26 (목)</td>
+      <td class="td-list"><b>03.06 (금)</b></td>
       <td class="td-uw">한국투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">8,500원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">81</td>
@@ -2280,11 +2283,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">액스비스</td>
       <td class="td-price">10,100~11,500</td>
       <td class="td-amt">264억</td>
-      <td class="td-comp">1124.21:1</td>
-      <td class="td-conf">75.70%</td>
+      <td class="td-pay">02.26 (목)</td>
+      <td class="td-list"><b>03.09 (월)</b></td>
       <td class="td-uw">미래에셋증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">11,500원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-semi" data-grade="Semi-Challenging">
       <td class="td-no">82</td>
@@ -2292,11 +2295,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">케이뱅크(유가)</td>
       <td class="td-price">8,300~9,500</td>
       <td class="td-amt">4,980억</td>
-      <td class="td-comp">198.53:1</td>
-      <td class="td-conf">12.39%</td>
+      <td class="td-pay">02.25 (수)</td>
+      <td class="td-list"><b>03.05 (목)</b></td>
       <td class="td-uw">NH투자증권,삼성증권,신한투자증권</td>
       <td class="td-remark"><span class="s38-badge s38-semi-badge">Semi-Challenging Deal</span></td>
-      <td class="td-result"><span class="s38-sts s38-semi">하단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">8,300원</div></td>
+      <td class="td-result"><span class="s38-sts s38-semi">하단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">83</td>
@@ -2304,11 +2307,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">덕양에너젠</td>
       <td class="td-price">8,500~10,000</td>
       <td class="td-amt">750억</td>
-      <td class="td-comp">650.14:1</td>
-      <td class="td-conf">14.38%</td>
+      <td class="td-pay">01.23 (금)</td>
+      <td class="td-list"><b>01.30 (금)</b></td>
       <td class="td-uw">NH투자증권,미래에셋증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">10,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">84</td>
@@ -2316,11 +2319,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">삼성스팩13호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">120억</td>
-      <td class="td-comp">1159.11:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">01.15 (목)</td>
+      <td class="td-list"><b>01.21 (수)</b></td>
       <td class="td-uw">삼성증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">85</td>
@@ -2328,11 +2331,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">세미파이브</td>
       <td class="td-price">21,000~24,000</td>
       <td class="td-amt">1,296억</td>
-      <td class="td-comp">436.89:1</td>
-      <td class="td-conf">43.93%</td>
+      <td class="td-pay">12.22 (월)</td>
+      <td class="td-list"><b>12.29 (월)</b></td>
       <td class="td-uw">삼성증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">24,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">86</td>
@@ -2340,11 +2343,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">미래에셋비전스팩10호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">120억</td>
-      <td class="td-comp">1137.49:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">12.17 (수)</td>
+      <td class="td-list"><b>12.23 (화)</b></td>
       <td class="td-uw">미래에셋증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">87</td>
@@ -2352,11 +2355,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">리브스메드</td>
       <td class="td-price">44,000~55,000</td>
       <td class="td-amt">1,358억</td>
-      <td class="td-comp">231.87:1</td>
-      <td class="td-conf">17.12%</td>
+      <td class="td-pay">12.18 (목)</td>
+      <td class="td-list"><b>12.24 (수)</b></td>
       <td class="td-uw">삼성증권,미래에셋증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">55,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">88</td>
@@ -2364,11 +2367,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">IBKS스팩25호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">100억</td>
-      <td class="td-comp">1144.51:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">12.12 (금)</td>
+      <td class="td-list"><b>12.19 (금)</b></td>
       <td class="td-uw">IBK투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">89</td>
@@ -2376,11 +2379,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">미래에셋비전스팩11호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">120억</td>
-      <td class="td-comp">1144.01:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">12.15 (월)</td>
+      <td class="td-list"><b>12.22 (월)</b></td>
       <td class="td-uw">미래에셋증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">90</td>
@@ -2388,11 +2391,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">하나스팩36호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">140억</td>
-      <td class="td-comp">1076.96:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">12.16 (화)</td>
+      <td class="td-list"><b>12.22 (월)</b></td>
       <td class="td-uw">하나증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">91</td>
@@ -2400,11 +2403,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">삼진식품</td>
       <td class="td-price">6,700~7,600</td>
       <td class="td-amt">152억</td>
-      <td class="td-comp">1303.87:1</td>
-      <td class="td-conf">41.05%</td>
+      <td class="td-pay">12.16 (화)</td>
+      <td class="td-list"><b>12.22 (월)</b></td>
       <td class="td-uw">대신증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">7,600원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">92</td>
@@ -2412,11 +2415,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">알지노믹스</td>
       <td class="td-price">17,000~22,500</td>
       <td class="td-amt">350억</td>
-      <td class="td-comp">1871.43:1</td>
-      <td class="td-conf">74.29%</td>
+      <td class="td-pay">12.12 (금)</td>
+      <td class="td-list"><b>12.18 (목)</b></td>
       <td class="td-uw">삼성증권,NH투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">22,500원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">93</td>
@@ -2424,11 +2427,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">유진스팩12호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">100억</td>
-      <td class="td-comp">1166.41:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">12.05 (금)</td>
+      <td class="td-list"><b>12.11 (목)</b></td>
       <td class="td-uw">유진증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">94</td>
@@ -2436,11 +2439,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">나라스페이스테크놀로지</td>
       <td class="td-price">13,100~16,500</td>
       <td class="td-amt">283억</td>
-      <td class="td-comp">879.08:1</td>
-      <td class="td-conf">5.53%</td>
+      <td class="td-pay">12.11 (목)</td>
+      <td class="td-list"><b>12.17 (수)</b></td>
       <td class="td-uw">삼성증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">16,500원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">95</td>
@@ -2448,11 +2451,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">메리츠스팩1호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">110억</td>
-      <td class="td-comp">948.16:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">12.09 (화)</td>
+      <td class="td-list"><b>12.15 (월)</b></td>
       <td class="td-uw">메리츠증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">96</td>
@@ -2460,11 +2463,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">교보스팩19호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">100억</td>
-      <td class="td-comp">1,143.94:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">12.05 (금)</td>
+      <td class="td-list"><b>12.12 (금)</b></td>
       <td class="td-uw">교보증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">97</td>
@@ -2472,11 +2475,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">키움히어로스팩1호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">90억</td>
-      <td class="td-comp">1,181.37:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">12.04 (목)</td>
+      <td class="td-list"><b>12.12 (금)</b></td>
       <td class="td-uw">키움증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">98</td>
@@ -2484,11 +2487,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">아크릴</td>
       <td class="td-price">17,500~19,500</td>
       <td class="td-amt">421억</td>
-      <td class="td-comp">790.49:1</td>
-      <td class="td-conf">52.75%</td>
+      <td class="td-pay">12.09 (화)</td>
+      <td class="td-list"><b>12.16 (화)</b></td>
       <td class="td-uw">신한투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">19,500원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">99</td>
@@ -2496,11 +2499,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">쿼드메디슨</td>
       <td class="td-price">12,000~15,000</td>
       <td class="td-amt">204억</td>
-      <td class="td-comp">1139.61:1</td>
-      <td class="td-conf">17.82%</td>
+      <td class="td-pay">12.05 (금)</td>
+      <td class="td-list"><b>12.12 (금)</b></td>
       <td class="td-uw">NH투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">15,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">100</td>
@@ -2508,11 +2511,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">이지스</td>
       <td class="td-price">13,000~15,000</td>
       <td class="td-amt">195억</td>
-      <td class="td-comp">1109.86:1</td>
-      <td class="td-conf">6.31%</td>
+      <td class="td-pay">12.05 (금)</td>
+      <td class="td-list"><b>12.11 (목)</b></td>
       <td class="td-uw">NH투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">15,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">101</td>
@@ -2520,11 +2523,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">티엠씨(유가)</td>
       <td class="td-price">8,000~9,300</td>
       <td class="td-amt">488억</td>
-      <td class="td-comp">959.96:1</td>
-      <td class="td-conf">53.42%</td>
+      <td class="td-pay">12.08 (월)</td>
+      <td class="td-list"><b>12.15 (월)</b></td>
       <td class="td-uw">미래에셋증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">9,300원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">102</td>
@@ -2532,11 +2535,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">페스카로</td>
       <td class="td-price">12,500~15,500</td>
       <td class="td-amt">201억</td>
-      <td class="td-comp">1173.21:1</td>
-      <td class="td-conf">10.43%</td>
+      <td class="td-pay">12.04 (목)</td>
+      <td class="td-list"><b>12.10 (수)</b></td>
       <td class="td-uw">NH투자증권,한화투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">15,500원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">103</td>
@@ -2544,11 +2547,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">NH스팩32호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">103억</td>
-      <td class="td-comp">1,098.41:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">11.27 (목)</td>
+      <td class="td-list"><b>12.05 (금)</b></td>
       <td class="td-uw">NH투자증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">104</td>
@@ -2556,11 +2559,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">테라뷰홀딩스</td>
       <td class="td-price">7,000~8,000</td>
       <td class="td-amt">400억</td>
-      <td class="td-comp">646:1</td>
-      <td class="td-conf">10.19%</td>
+      <td class="td-pay">11.26 (수)</td>
+      <td class="td-list"><b>12.09 (화)</b></td>
       <td class="td-uw">삼성증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">8,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">105</td>
@@ -2568,11 +2571,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">미래에셋비전스팩9호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">100억</td>
-      <td class="td-comp">1114.14:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">11.24 (월)</td>
+      <td class="td-list"><b>12.01 (월)</b></td>
       <td class="td-uw">미래에셋증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">106</td>
@@ -2580,11 +2583,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">에임드바이오</td>
       <td class="td-price">9,000~11,000</td>
       <td class="td-amt">707억</td>
-      <td class="td-comp">671.98:1</td>
-      <td class="td-conf">74.22%</td>
+      <td class="td-pay">11.26 (수)</td>
+      <td class="td-list">—</td>
       <td class="td-uw">미래에셋증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">11,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     <tr data-s38cat="s38-top" data-grade="상단">
       <td class="td-no">107</td>
@@ -2592,11 +2595,11 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td class="td-name">삼성스팩12호</td>
       <td class="td-price">2,000~2,000</td>
       <td class="td-amt">120억</td>
-      <td class="td-comp">1015.37:1</td>
-      <td class="td-conf">—</td>
+      <td class="td-pay">11.24 (월)</td>
+      <td class="td-list"><b>11.28 (금)</b></td>
       <td class="td-uw">삼성증권</td>
       <td class="td-remark"></td>
-      <td class="td-result"><span class="s38-sts s38-top">상단</span><div style="font-size:11px;color:var(--tx2);margin-top:2px">2,000원</div></td>
+      <td class="td-result"><span class="s38-sts s38-top">상단</span></td>
     </tr>
     </tbody>
   </table>
@@ -2604,7 +2607,7 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
 </div>
 </div>
 
-<div class="ft">출처: 한국거래소 KIND · 금융감독원 DART &nbsp;·&nbsp; 수집일시: 2026-12-16 17:24 (KST)</div>
+<div class="ft">출처: 한국거래소 KIND · 금융감독원 DART &nbsp;·&nbsp; 수집일시: 2026-12-16 17:30 (KST)</div>
 <script>
 function switchTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
