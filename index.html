@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026 IPO 상장심사 현황</title>
+<title>2026 IPO 대시보드</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -12,10 +12,13 @@
   --green:#10B981;--green-dim:#0A2A1E;--green-mid:#0F4030;
   --blue:#3B82F6;--blue-dim:#0A1628;--blue-mid:#0D2248;
   --red:#EF4444;--red-dim:#1F0B0B;--red-mid:#3D1212;
+  --amber:#F59E0B;--amber-dim:#1C1200;--amber-mid:#3D2800;
+  --purple:#A78BFA;--purple-dim:#1A0F3A;--purple-mid:#2D1A6E;
   --font:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
 }
 html{font-size:14px}
 body{font-family:var(--font);background:var(--bg);color:var(--tx1);min-height:100vh}
+/* 헤더 */
 .hd{display:flex;align-items:flex-end;justify-content:space-between;padding:22px 32px 18px;border-bottom:1px solid var(--border)}
 .hd-eyebrow{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);margin-bottom:5px}
 .hd-title{font-size:22px;font-weight:700;letter-spacing:-.01em}
@@ -23,6 +26,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx1);min-height:10
 .hd-right{text-align:right}
 .hd-right-label{font-size:10px;letter-spacing:.1em;color:var(--tx3);margin-bottom:3px}
 .hd-right-val{font-size:13px;color:var(--tx2);font-variant-numeric:tabular-nums}
+/* KPI */
 .kpi-bar{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
 .kpi{padding:20px 28px 18px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:6px}
 .kpi:last-child{border-right:none}
@@ -36,6 +40,13 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx1);min-height:10
 .kpi-ok .kpi-num{color:var(--green)}.kpi-ok .kpi-fill{background:var(--green)}
 .kpi-prog .kpi-num{color:var(--blue)}.kpi-prog .kpi-fill{background:var(--blue)}
 .kpi-out .kpi-num{color:var(--red)}.kpi-out .kpi-fill{background:var(--red)}
+/* 탭 */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);padding:0 32px}
+.tab-btn{padding:12px 20px;font-size:13px;font-weight:600;color:var(--tx3);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;font-family:var(--font);transition:color .15s}
+.tab-btn.active{color:var(--blue);border-bottom-color:var(--blue)}
+.tab-btn:hover{color:var(--tx1)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+/* 툴바 */
 .toolbar{display:flex;align-items:center;gap:10px;padding:10px 32px;border-bottom:1px solid var(--border)}
 .toolbar label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);flex-shrink:0}
 .toolbar input,.toolbar select{background:var(--surface);border:1px solid var(--border2);color:var(--tx1);padding:6px 12px;border-radius:3px;font-size:12px;font-family:var(--font);outline:none}
@@ -44,6 +55,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx1);min-height:10
 .toolbar input:focus,.toolbar select:focus{border-color:var(--blue)}
 .toolbar-count{margin-left:auto;font-size:11px;color:var(--tx3);font-variant-numeric:tabular-nums;flex-shrink:0}
 .toolbar-count strong{color:var(--blue);font-weight:600}
+/* 테이블 공통 */
 .tbl-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 thead th{padding:10px 14px;text-align:left;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);background:var(--bg);border-bottom:1px solid var(--border);white-space:nowrap}
@@ -52,22 +64,38 @@ tbody tr{border-bottom:1px solid var(--border);transition:background .1s}
 tbody tr:hover{background:var(--surface)}
 tbody td{padding:9px 14px;color:var(--tx2);vertical-align:middle}
 tbody tr td:first-child{padding-left:4px;position:relative}
+/* 상장심사 행 색상 */
 tbody tr.row-ok td:first-child::before,tbody tr.row-prog td:first-child::before,tbody tr.row-out td:first-child::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px}
 tbody tr.row-ok td:first-child::before{background:var(--green)}
 tbody tr.row-prog td:first-child::before{background:var(--blue)}
 tbody tr.row-out td:first-child::before{background:var(--red)}
+/* 셀 */
 .td-no{text-align:center;color:var(--tx3);font-size:11px;font-variant-numeric:tabular-nums;width:44px}
 .td-name{font-weight:600;color:var(--tx1);white-space:nowrap}
 .td-date{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12px}
 .td-date.empty{color:var(--tx3)}
 .td-uw{color:var(--tx3);font-size:11.5px}
+.td-price{font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap}
+.td-amt{font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap}
+/* 시장 뱃지 */
 .mkt{display:inline-flex;align-items:center;padding:1px 7px;border-radius:2px;font-size:10px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
 .mkt-kosdaq{background:#0E2040;color:#5BA4F5}.mkt-kospi{background:#0A2018;color:#34D399}.mkt-konex{background:#1A100A;color:#F59E0B}
+/* 상장심사 상태 */
 .sts{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;white-space:nowrap}
 .sts::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0}
 .sts-ok{background:var(--green-dim);color:var(--green);border:1px solid var(--green-mid)}.sts-ok::before{background:var(--green)}
 .sts-prog{background:var(--blue-dim);color:var(--blue);border:1px solid var(--blue-mid)}.sts-prog::before{background:var(--blue)}
 .sts-out{background:var(--red-dim);color:var(--red);border:1px solid var(--red-mid)}.sts-out::before{background:var(--red)}
+/* 수요예측 상태 */
+.bb-sts{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;white-space:nowrap}
+.bb-sts::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.bb-top{background:var(--green-dim);color:var(--green);border:1px solid var(--green-mid)}.bb-top::before{background:var(--green)}
+.bb-bot{background:var(--red-dim);color:var(--red);border:1px solid var(--red-mid)}.bb-bot::before{background:var(--red)}
+.bb-mid{background:var(--amber-dim);color:var(--amber);border:1px solid var(--amber-mid)}.bb-mid::before{background:var(--amber)}
+.bb-out{background:var(--red-dim);color:var(--red);border:1px solid var(--red-mid)}.bb-out::before{background:var(--red)}
+.bb-prog{background:var(--blue-dim);color:var(--blue);border:1px solid var(--blue-mid)}.bb-prog::before{background:var(--blue)}
+.bb-upcoming{background:var(--purple-dim);color:var(--purple);border:1px solid var(--purple-mid)}.bb-upcoming::before{background:var(--purple)}
+.bb-done{background:#111;color:var(--tx3);border:1px solid var(--border2)}.bb-done::before{background:var(--tx3)}
 .no-result{text-align:center;padding:48px;color:var(--tx3);font-size:13px;display:none}
 .ft{padding:10px 32px;font-size:10px;color:var(--tx3);letter-spacing:.04em;border-top:1px solid var(--border)}
 </style>
@@ -75,8 +103,8 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
 <body>
 <div class="hd">
   <div>
-    <div class="hd-eyebrow">KRX KIND · 상장예비심사</div>
-    <h1 class="hd-title">2026 IPO <em>상장심사</em> 현황</h1>
+    <div class="hd-eyebrow">KRX KIND · DART OPEN API</div>
+    <h1 class="hd-title">2026 <em>IPO</em> 대시보드</h1>
   </div>
   <div class="hd-right">
     <div class="hd-right-label">기준일</div>
@@ -109,6 +137,13 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
     <div class="kpi-track"><div class="kpi-fill" style="width:11.5%"></div></div>
   </div>
 </div>
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('listing',this)">상장심사 현황 <span style="color:var(--tx3);font-weight:400;font-size:11px">(122)</span></button>
+  <button class="tab-btn" onclick="switchTab('bookbuild',this)">공모청약 현황 <span style="color:var(--tx3);font-weight:400;font-size:11px">(3)</span></button>
+</div>
+
+<!-- 탭1: 상장심사 -->
+<div id="tab-listing" class="tab-panel active">
 <div class="toolbar">
   <label>검색</label>
   <input type="text" id="q" placeholder="회사명, 상장주선인...">
@@ -896,7 +931,7 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
       <td><span class="mkt mkt-kosdaq">코스닥</span></td>
       <td class="td-date">2026-05-28</td>
       <td class="td-date">2026-08-28</td>
-      <td><span class="sts sts-ok">심사 승인</span></td>
+      <td><span class="sts sts-ok">상장 승인</span></td>
       <td class="td-uw">대신증권</td>
     </tr>
     <tr class="row-ok" data-cat="승인" data-mkt="코스닥">
@@ -1236,12 +1271,88 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
   </table>
   <div class="no-result" id="no-result">검색 결과가 없습니다.</div>
 </div>
-<div class="ft">출처: 한국거래소 KIND &nbsp;·&nbsp; 수집일시: 2026-12-16 16:44 (KST)</div>
+</div>
+
+<!-- 탭2: 수요예측 -->
+<div id="tab-bookbuild" class="tab-panel">
+<div class="toolbar">
+  <label>검색</label>
+  <input type="text" id="bbq" placeholder="회사명, 주선인...">
+  <select id="bb-sts-f">
+    <option value="">전체 상태</option>
+    <option value="bb-upcoming">예정</option>
+    <option value="bb-prog">진행중</option>
+    <option value="bb-top">상단</option>
+    <option value="bb-mid">밴드내</option>
+    <option value="bb-bot">하단</option>
+    <option value="bb-out">철회</option>
+    <option value="bb-done">종료</option>
+  </select>
+  <span class="toolbar-count">표시 <strong id="bb-cnt">3</strong> / 3건</span>
+</div>
+<div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th class="th-c">No</th>
+        <th>청약기간</th>
+        <th>회사명</th>
+        <th>공모가 (원)</th>
+        <th>공모금액</th>
+        <th>납입일</th>
+        <th>주선인</th>
+        <th>상태</th>
+      </tr>
+    </thead>
+    <tbody id="bb-tbody">
+    <tr data-bbcat="bb-upcoming">
+      <td class="td-no">1</td>
+      <td class="td-date">01.26 ~ 01.27</td>
+      <td class="td-name">피지티</td>
+      <td class="td-price">15,000원</td>
+      <td class="td-amt">210억</td>
+      <td class="td-date">01.29(금)</td>
+      <td class="td-uw">한국투자증권</td>
+      <td><span class="bb-sts bb-upcoming">예정</span></td>
+    </tr>
+    <tr data-bbcat="bb-upcoming">
+      <td class="td-no">2</td>
+      <td class="td-date">01.21 ~ 01.22</td>
+      <td class="td-name">씨아이에스케미칼</td>
+      <td class="td-price">5,000원</td>
+      <td class="td-amt">200억</td>
+      <td class="td-date">01.26(화)</td>
+      <td class="td-uw">케이비증권</td>
+      <td><span class="bb-sts bb-upcoming">예정</span></td>
+    </tr>
+    <tr data-bbcat="bb-done">
+      <td class="td-no">3</td>
+      <td class="td-date">11.12 ~ 11.13</td>
+      <td class="td-name">제이앤티지</td>
+      <td class="td-price">21,000원</td>
+      <td class="td-amt">810억</td>
+      <td class="td-date">11.17(화)</td>
+      <td class="td-uw">대신증권</td>
+      <td><span class="bb-sts bb-done">청약완료</span></td>
+    </tr>
+    </tbody>
+  </table>
+  <div class="no-result" id="bb-no-result">검색 결과가 없습니다.</div>
+</div>
+</div>
+
+<div class="ft">출처: 한국거래소 KIND · 금융감독원 DART &nbsp;·&nbsp; 수집일시: 2026-12-16 17:01 (KST)</div>
 <script>
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+// 상장심사 필터
 const rows=Array.from(document.querySelectorAll('#tbody tr'));
 const cntEl=document.getElementById('cnt');
 const noRes=document.getElementById('no-result');
-const total=122;
 function filter(){
   const q=document.getElementById('q').value.toLowerCase();
   const mkt=document.getElementById('mkt-f').value;
@@ -1258,6 +1369,26 @@ function filter(){
 document.getElementById('q').addEventListener('input',filter);
 document.getElementById('mkt-f').addEventListener('change',filter);
 document.getElementById('sts-f').addEventListener('change',filter);
+// 수요예측 필터
+const bbRows=Array.from(document.querySelectorAll('#bb-tbody tr'));
+const bbCntEl=document.getElementById('bb-cnt');
+const bbNoRes=document.getElementById('bb-no-result');
+function bbFilter(){
+  const q=document.getElementById('bbq').value.toLowerCase();
+  const sts=document.getElementById('bb-sts-f').value;
+  let n=0;
+  bbRows.forEach(tr=>{
+    const nm=tr.querySelector('.td-name');
+    const uw=tr.querySelector('.td-uw');
+    const ok=(!q||(nm&&nm.textContent.toLowerCase().includes(q))||(uw&&uw.textContent.toLowerCase().includes(q)))&&(!sts||tr.dataset.bbcat===sts);
+    tr.style.display=ok?'':'none';
+    if(ok)n++;
+  });
+  bbCntEl.textContent=n;
+  bbNoRes.style.display=n===0?'block':'none';
+}
+document.getElementById('bbq').addEventListener('input',bbFilter);
+document.getElementById('bb-sts-f').addEventListener('change',bbFilter);
 </script>
 </body>
 </html>
