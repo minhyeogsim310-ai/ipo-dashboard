@@ -7,13 +7,13 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0C1220;--surface:#111B2D;--border:#1D2E45;--border2:#243650;
-  --tx1:#E8EFF6;--tx2:#8AAAC4;--tx3:#4D6880;
-  --green:#10B981;--green-dim:#0A2A1E;--green-mid:#0F4030;
-  --blue:#3B82F6;--blue-dim:#0A1628;--blue-mid:#0D2248;
-  --red:#EF4444;--red-dim:#1F0B0B;--red-mid:#3D1212;
-  --amber:#F59E0B;--amber-dim:#1C1200;--amber-mid:#3D2800;
-  --purple:#A78BFA;--purple-dim:#1A0F3A;--purple-mid:#2D1A6E;
+  --bg:#F5F7FA;--surface:#FFFFFF;--border:#E2E8F0;--border2:#CBD5E1;
+  --tx1:#1A202C;--tx2:#4A5568;--tx3:#94A3B8;
+  --green:#059669;--green-dim:#ECFDF5;--green-mid:#A7F3D0;
+  --blue:#2563EB;--blue-dim:#EFF6FF;--blue-mid:#BFDBFE;
+  --red:#DC2626;--red-dim:#FEF2F2;--red-mid:#FECACA;
+  --amber:#D97706;--amber-dim:#FFFBEB;--amber-mid:#FDE68A;
+  --purple:#7C3AED;--purple-dim:#F5F3FF;--purple-mid:#DDD6FE;
   --font:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
 }
 html{font-size:14px}
@@ -79,7 +79,7 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
 .td-amt{font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap}
 /* 시장 뱃지 */
 .mkt{display:inline-flex;align-items:center;padding:1px 7px;border-radius:2px;font-size:10px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
-.mkt-kosdaq{background:#0E2040;color:#5BA4F5}.mkt-kospi{background:#0A2018;color:#34D399}.mkt-konex{background:#1A100A;color:#F59E0B}
+.mkt-kosdaq{background:#DBEAFE;color:#1D4ED8}.mkt-kospi{background:#D1FAE5;color:#065F46}.mkt-konex{background:#FEF3C7;color:#92400E}
 /* 상장심사 상태 */
 .sts{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;white-space:nowrap}
 .sts::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0}
@@ -91,9 +91,9 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
 .s38-sts::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0}
 .s38-top{background:var(--green-dim);color:var(--green);border:1px solid var(--green-mid)}.s38-top::before{background:var(--green)}
 .s38-mid{background:var(--amber-dim);color:var(--amber);border:1px solid var(--amber-mid)}.s38-mid::before{background:var(--amber)}
-.s38-semi{background:#1A1200;color:#FBBF24;border:1px solid #3D2800}.s38-semi::before{background:#FBBF24}
+.s38-semi{background:#FFFBEB;color:#B45309;border:1px solid #FDE68A}.s38-semi::before{background:#D97706}
 .s38-chal{background:var(--red-dim);color:var(--red);border:1px solid var(--red-mid)}.s38-chal::before{background:var(--red)}
-.s38-out{background:#1A0A0A;color:#F87171;border:1px solid #4D1515}.s38-out::before{background:#F87171}
+.s38-out{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}.s38-out::before{background:#DC2626}
 .s38-plan{background:var(--purple-dim);color:var(--purple);border:1px solid var(--purple-mid)}.s38-plan::before{background:var(--purple)}
 .s38-prog{background:var(--blue-dim);color:var(--blue);border:1px solid var(--blue-mid)}.s38-prog::before{background:var(--blue)}
 .td-comp{font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap}
@@ -105,8 +105,8 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
 .lock-icon{font-size:14px;opacity:.4}
 /* 비고 뱃지 */
 .s38-badge{display:inline-flex;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
-.s38-chal-badge{background:#3D1212;color:#FCA5A5}
-.s38-semi-badge{background:#3D2800;color:#FCD34D}
+.s38-chal-badge{background:#FEE2E2;color:#B91C1C}
+.s38-semi-badge{background:#FEF3C7;color:#92400E}
 .no-result{text-align:center;padding:48px;color:var(--tx3);font-size:13px;display:none}
 .ft{padding:10px 32px;font-size:10px;color:var(--tx3);letter-spacing:.04em;border-top:1px solid var(--border)}
 </style>
@@ -2607,7 +2607,7 @@ tbody tr.row-out td:first-child::before{background:var(--red)}
 </div>
 </div>
 
-<div class="ft">출처: 한국거래소 KIND · 금융감독원 DART &nbsp;·&nbsp; 수집일시: 2026-12-16 17:30 (KST)</div>
+<div class="ft">출처: 한국거래소 KIND · 금융감독원 DART &nbsp;·&nbsp; 수집일시: 2026-12-16 17:36 (KST)</div>
 <script>
 function switchTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
